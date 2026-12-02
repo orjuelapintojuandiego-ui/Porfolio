@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio de Anju · Diseño freelance en Bogotá</title>
+<meta name="description" content="Identidad y contenido para negocios en Bogotá. Nada genérico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Láminas editoriales: cada sección es una hoja con riel lateral, folio y pie. Un acento por lámina. */
+:root{
+  --ink:#111111;
+  --bone:#F2F2F0;
+  --coral:#F2644C;
+  --mint:#5FD0B0;
+  --violet:#6A45C9;
+  --gray:#55554F;
+  --line:#111111;
+  --font:'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#2A2A27;color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:clamp(8px,2.5vw,32px)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:keep-all;margin:0;font-weight:700;text-transform:uppercase;letter-spacing:-0.045em;line-height:0.84;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* Lámina */
+.sheet{max-width:1280px;margin:0 auto clamp(12px,2vw,24px);background:var(--bone);display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:1fr auto}
+.body{padding:clamp(20px,3.5vw,44px);min-width:0}
+.rail{grid-row:1 / span 2;grid-column:2;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase}
+.rail .tab{width:100%;height:96px;background:var(--acc,var(--coral));display:flex;align-items:center;justify-content:center}
+.rail .tab span,.rail .mail{writing-mode:vertical-rl}
+.rail .mail{padding-block:16px;font-weight:500;letter-spacing:0.12em}
+.rail .folio{width:100%;background:var(--ink);color:var(--bone);text-align:center;padding:12px 0;font-size:12px;letter-spacing:0.05em}
+.foot{grid-column:1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px clamp(20px,3.5vw,44px);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;border-top:1px solid var(--line)}
+.foot b{font-weight:700}
+
+/* Variantes */
+.dark{background:var(--ink);color:var(--bone)}
+.dark .rail,.dark .foot{border-color:#3a3a37}
+.dark .rail .folio{background:var(--bone);color:var(--ink)}
+.block{background:var(--acc)}
+
+/* Piezas comunes */
+.xl{font-size:clamp(64px,11.5vw,168px)}
+.lg{font-size:clamp(52px,8.5vw,120px)}
+.md{font-size:clamp(36px,5vw,64px)}
+.kicker{font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase}
+.lead{font-size:clamp(17px,1.6vw,20px);font-weight:500;line-height:1.35;max-width:42ch}
+.small{font-size:14px;color:var(--gray);max-width:52ch}
+.dark .small{color:#BDBDB8}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1.5px solid currentColor;line-height:1.2}
+.pill.f{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.pill.a{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.rule{border-top:2px solid currentColor}
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);color:var(--bone);border-radius:999px;padding:10px 20px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;gap:16px}
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.circle{width:clamp(76px,9vw,116px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;text-transform:uppercase;letter-spacing:-0.03em;font-size:clamp(17px,2vw,24px);background:var(--ink);color:var(--bone)}
+.circle.a{background:var(--acc);color:var(--ink)}
+.barcode{height:44px;width:150px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 8px,currentColor 8px 11px,transparent 11px 13px)}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:14px 22px;border-radius:999px;background:var(--acc,var(--coral));color:var(--ink);line-height:1}
+.btn:hover{background:var(--bone)}
+.cover-img,.fill{width:100%;height:100%;object-fit:cover}
+
+/* 01 Portada */
+.s-cover .body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,0.7fr);grid-template-rows:auto 1fr;gap:20px 32px}
+.s-cover h1 .acc{color:var(--coral);display:block}
+.s-cover .side{display:flex;flex-direction:column;gap:14px;align-items:flex-start;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase}
+.s-cover .low{grid-column:1 / span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.s-cover .sign{width:min(100%,380px);animation:wipe 1.4s cubic-bezier(.6,.05,.2,1) both}
+.s-cover .ph{aspect-ratio:4/3;overflow:hidden}
+.s-cover .ph img{object-position:50% 20%}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* 02 Contenido */
+.s-index .body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);gap:clamp(20px,4vw,48px)}
+.toc{list-style:none;margin:28px 0 0;padding:0}
+.toc li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.toc li:last-child{border-bottom:1px solid var(--line)}
+.toc .n{font-weight:700;font-size:13px}
+.toc a{font-weight:700;font-size:clamp(18px,2vw,24px);text-transform:uppercase;letter-spacing:-0.02em;text-decoration:none}
+.toc a:hover{color:var(--violet)}
+.toc .d{font-size:13px;color:var(--gray)}
+.s-index .ph{aspect-ratio:4/5;overflow:hidden}
+
+/* 03 Sobre mí */
+.s-about .body{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px)}
+.s-about .ph{aspect-ratio:1;overflow:hidden}
+.s-about .txt{display:flex;flex-direction:column;gap:20px}
+.s-about h2{margin-top:auto}
+
+/* 04 Servicios */
+.s-serv .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.8fr);gap:24px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.serv h3{font-size:22px;letter-spacing:-0.02em;line-height:1;margin:18px 0 10px}
+.serv p{font-size:15px;color:var(--gray)}
+.serv .pill{margin-top:14px;display:inline-block}
+
+/* 05 Caso: bloque de color */
+.s-case .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.s-case .hd{grid-column:1 / span 2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.s-case .sub{flex-wrap:wrap;display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:10px 0;margin-bottom:20px;font-weight:700;text-transform:uppercase;font-size:clamp(18px,2vw,26px);letter-spacing:-0.02em}
+.s-case ul{list-style:none;padding:0;margin:20px 0 0}
+.s-case li{padding:8px 0 8px 22px;position:relative;font-weight:500;font-size:15px;border-top:1px solid rgba(17,17,17,.25)}
+.s-case li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;background:var(--ink);border-radius:50%}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ba figure{margin:0}
+.ba .box{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:18px}
+.ba .box img{max-height:100%;width:auto}
+.ba figcaption{font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-top:8px}
+
+/* 06 Decisiones */
+.s-dec .cols4 p{font-size:15px;color:var(--gray);margin-top:10px}
+.s-dec .cols4 h3{font-size:20px;letter-spacing:-0.02em;line-height:1.05;margin-top:16px}
+.s-dec .bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:clamp(28px,4vw,48px)}
+.s-dec h2,.s-proc h2{text-align:right;font-size:clamp(44px,6.4vw,92px)}
+.pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pal div{aspect-ratio:1;display:flex;align-items:flex-end;padding:10px;font-size:11px;font-weight:600;line-height:1.3;border-radius:50%;justify-content:center;text-align:center;align-items:center}
+
+/* 07 Piezas */
+.s-pieces .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.gal{display:grid;gap:10px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.caprow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:12px 0 28px;font-size:14px}
+.caprow b{text-transform:uppercase;letter-spacing:0.06em;font-size:12px}
+
+/* 08 Manual (oscuro) */
+.s-manual .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.7fr);gap:24px;align-items:end;margin-bottom:24px}
+.scroller{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:var(--mint) transparent}
+.scroller figure{margin:0;flex:0 0 min(86%,760px);scroll-snap-align:start}
+.scroller img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#fff}
+.scroller figcaption{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;margin-top:8px;color:#BDBDB8}
+.nav2{display:flex;gap:8px;margin-top:14px}
+.nav2 button{font:inherit;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border:1.5px solid var(--bone);background:transparent;color:var(--bone);padding:10px 18px;border-radius:999px;cursor:pointer}
+.nav2 button:hover{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+
+/* 09 Trabajo propio */
+.s-own .body{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
+.s-own .txt{display:flex;flex-direction:column;gap:20px}
+.s-own h2{font-size:clamp(44px,6vw,88px)}
+.own{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.own figure{margin:0;position:relative}
+.own img{width:100%;aspect-ratio:1;object-fit:cover}
+.own figcaption{position:absolute;left:8px;bottom:8px;background:var(--bone);font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+
+/* 10 Proceso */
+.s-proc .head{display:flex;gap:clamp(10px,2vw,20px);flex-wrap:wrap;margin-bottom:20px}
+.s-proc .cols4 h3{font-size:20px;letter-spacing:-0.02em;line-height:1;margin:16px 0 8px}
+.s-proc .cols4 p{font-size:15px;color:var(--gray)}
+.s-proc .bottom{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-top:clamp(28px,4vw,48px)}
+
+
+/* 11 Próximos casos */
+.s-next .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.next{display:flex;flex-direction:column}
+.next article{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.next article:last-child{border-bottom:1px solid var(--line)}
+.next .n{font-size:13px;font-weight:700}
+.next h3{font-size:clamp(24px,3vw,34px);letter-spacing:-0.03em;line-height:1}
+.next p{font-size:15px;color:var(--gray);margin-top:8px}
+.next .pill{display:inline-block;margin-top:10px}
+.s-next .txt{display:flex;flex-direction:column;gap:20px;justify-content:space-between}
+
+/* 12 Contacto */
+.s-contact .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.s-contact .ph{aspect-ratio:1;overflow:hidden}
+.s-contact .txt{display:flex;flex-direction:column;gap:24px}
+.cdata{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cdata span{display:block;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:4px}
+.cdata p{font-size:15px;font-weight:500}
+
+
+/* Caso 02 Intercom */
+.s-ic .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.s-ic .hd{grid-column:1 / span 2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.s-ic .sub{flex-wrap:wrap;display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--bone);border-bottom:2px solid var(--bone);padding:10px 0;margin-bottom:20px;font-weight:700;text-transform:uppercase;font-size:clamp(18px,2vw,26px);letter-spacing:-0.02em}
+.s-ic ul{list-style:none;padding:0;margin:20px 0}
+.s-ic li{padding:8px 0 8px 22px;position:relative;font-weight:500;font-size:15px;border-top:1px solid #3a3a37}
+.s-ic li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;background:var(--violet);border-radius:50%}
+.s-ic .grid4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+.s-ic .grid4 img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.s-car .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.8fr);gap:24px;align-items:end;margin-bottom:28px}
+.s-car .steps4{margin-bottom:clamp(28px,4vw,44px)}
+.s-car .steps4 h3{font-size:18px;letter-spacing:-0.02em;line-height:1.05;margin-top:14px}
+.s-car .steps4 p{font-size:14px;color:var(--gray);margin-top:6px}
+.prod{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.prod h3{font-size:24px;letter-spacing:-0.03em;line-height:1}
+.prod p{font-size:14px;color:var(--gray);margin-top:8px}
+.prod .row{display:grid;gap:8px}
+.prod .r3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
+.prod .r4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.prod .r2{grid-template-columns:repeat(4,minmax(0,1fr))}
+.prod img{width:100%;height:auto}
+@media (max-width:900px){.s-ic .body,.s-car .top,.prod{grid-template-columns:minmax(0,1fr)}.s-ic .hd{grid-column:1}.prod .r4,.prod .r2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Responsive */
+@media (max-width:900px){
+  .s-cover .body,.s-index .body,.s-about .body,.s-case .body,.s-own .body,.s-next .body,.s-contact .body,.s-serv .top,.s-manual .top,.s-dec .bottom,.s-proc .bottom{grid-template-columns:minmax(0,1fr)}
+  .s-cover .low{grid-column:1;grid-template-columns:minmax(0,1fr)}
+  .s-case .hd{grid-column:1}
+  .cols4,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar{display:none}
+  .s-dec h2,.s-proc h2{text-align:left}
+}
+@media (max-width:600px){
+  body{padding:0}
+  .sheet{grid-template-columns:minmax(0,1fr);margin-bottom:0;border-bottom:8px solid #2A2A27}
+  .rail{display:none}
+  .cdata{grid-template-columns:minmax(0,1fr)}
+  .ba{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Ajustes v3 */
+.s-cover h1{font-size:clamp(44px,7.2vw,100px)}
+.s-cover .low{display:block}
+.s-cover .sign{width:min(100%,460px)}
+.s-index .body{grid-template-rows:auto 1fr;align-items:start}
+.s-index .body>div:first-child{display:contents}
+.s-index h2{grid-column:1;grid-row:1;font-size:clamp(44px,7.2vw,100px)}
+.s-index .toc{grid-column:1;grid-row:2;margin-top:24px}
+.s-index .ph{grid-column:2;grid-row:2;aspect-ratio:auto;position:relative;align-self:stretch;margin-top:24px;min-height:320px}
+.s-index .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-about h2{font-size:clamp(44px,7.2vw,100px);white-space:nowrap}
+.s-contact h2{font-size:clamp(40px,5.8vw,84px)}
+.cdata{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cdata .wide{grid-column:1 / span 2}
+.cdata a{text-decoration:none;border-bottom:2px solid currentColor;overflow-wrap:anywhere}
+.bar.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+.s-serv .cols2 h3{font-size:clamp(26px,3vw,38px);margin:20px 0 12px}
+.s-serv .cols2 p{font-size:17px;max-width:38ch}
+.s-serv .cols2 .circle{width:clamp(84px,9vw,120px)}
+.s-ic:not(.s-ic2) .body{grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr)}
+.s-ic .grid4.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.s-ic .grid4.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.s-ic2 .body{grid-template-columns:minmax(0,1fr)}
+.s-ic2 .hd{grid-column:1}
+.s-own .body{display:grid;grid-template-columns:minmax(0,0.6fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.s-own .txt{display:flex;flex-direction:column;gap:18px}
+.s-own h2{font-size:clamp(32px,3.5vw,50px)}
+.s-own figure{margin:0}
+.s-own figure img{width:100%;height:auto;aspect-ratio:auto}
+.s-own figcaption{position:static;background:none;border-radius:0;padding:0;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.s-own figcaption span{display:block;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--gray);font-size:13px;margin-top:2px}
+@media (max-width:900px){
+  .s-index .body{grid-template-rows:none}
+  .s-index h2,.s-index .toc,.s-index .ph{grid-column:1;grid-row:auto}
+  .s-index .ph{aspect-ratio:4/5;min-height:0}
+  .cols2{grid-template-columns:minmax(0,1fr)}
+  .s-ic .grid4.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s-own .body{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){.s-own .body{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Ajustes v4 */
+.s-cover .side{grid-column:2;grid-row:2;align-self:end}
+.s-cover .low{grid-column:1;grid-row:2}
+.s-serv .bar{margin-bottom:clamp(28px,4vw,44px)}
+.s-case.white{background:#fff}
+.s-case.white .sub{background:var(--mint);border:0;padding:12px 16px}
+.s-case.white .rail .tab{background:var(--mint);color:var(--ink)}
+.s-ic .grid4.g2{display:flex;gap:10px;align-items:flex-start}
+.s-ic .grid4.g2 img{flex:1 1 0;min-width:0;width:auto;height:auto;aspect-ratio:900/1125}
+.s-ic .grid4.g2 img:last-child{align-self:flex-end}
+@media (max-width:900px){.s-cover .side,.s-cover .low{grid-column:1;grid-row:auto}.s-ic .grid4.g2 img:last-child{align-self:flex-start}}
+
+@media (prefers-reduced-motion:reduce){.s-cover .sign{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+<!-- 01 Portada -->
+<section class="sheet dark s-cover" id="inicio" style="--acc:var(--coral)">
+  <div class="body">
+    <h1 class="xl">Portafolio<span class="acc">Nada genérico.</span></h1>
+    <div class="side">
+      <span>Preparado por<br>Juan Diego Orjuela Pinto<br>Diseño freelance</span>
+      <span>Identidad y contenido<br>para negocios en Bogotá</span>
+      <div class="barcode" aria-hidden="true"></div>
+      <a class="btn" href="#contacto">Escríbeme</a>
+    </div>
+    <div class="low">
+      <img class="sign" src="img/anju-hueso.svg" alt="Firma de Anju" width="884" height="578">
+        </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Portafolio</span></div><span class="mail">Bogotá · 2026</span><div class="folio">01</div></aside>
+  <div class="foot"><span>Bogotá, Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 02 Contenido -->
+<section class="sheet s-index" style="--acc:var(--violet)">
+  <div class="body">
+    <div>
+      <h2 class="lg">Contenido</h2>
+      <ol class="toc">
+        <li><span class="n">01.</span><a href="#sobre-mi">Sobre mí</a><span class="d">03</span></li>
+        <li><span class="n">02.</span><a href="#servicios">Qué hago</a><span class="d">04</span></li>
+        <li><span class="n">03.</span><a href="#destinos">Destinos Tour</a><span class="d">06</span></li>
+        <li><span class="n">04.</span><a href="#intercom">Intercom Soluciones</a><span class="d">10</span></li>
+        <li><span class="n">05.</span><a href="#propio">Trabajo propio</a><span class="d">13</span></li>
+        <li><span class="n">06.</span><a href="#proceso">Cómo trabajo</a><span class="d">15</span></li>
+        <li><span class="n">07.</span><a href="#contacto">Contacto</a><span class="d">16</span></li>
+      </ol>
+    </div>
+    <div class="ph"><img class="fill" src="img/propio-being.jpg" alt="Póster Being en escala de grises con la firma de Anju" width="1000" height="1250" loading="lazy"></div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Portafolio</span></div><span class="mail">Anju · Bogotá</span><div class="folio">02</div></aside>
+  <div class="foot"><span>Bogotá, Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 03 Sobre mí -->
+<section class="sheet s-about" id="sobre-mi" style="--acc:var(--coral)">
+  <div class="body">
+    <div class="ph"><img class="fill" src="img/propio-icarus.jpg" alt="Portada Icarus: torre en semitono azul y violeta con la firma de Anju" width="1000" height="1000" loading="lazy"></div>
+    <div class="txt">
+      <p class="lead">Diseño identidad y contenido para ecommerce y negocios locales que no quieren verse como todos. Trabajas directo conmigo, sin intermediarios.</p>
+      <p class="small">Mi trabajo mezcla tipografía con carácter, color con intención y un sistema que se repite pieza tras pieza, para que tu marca se reconozca aunque cambie la foto.</p>
+      <div class="pills"><span class="pill f">Identidad</span><span class="pill a">Redes</span><span class="pill">Campañas</span><span class="pill">Plantillas</span></div>
+      <h2 class="xl">Sobre mí</h2>
+    </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Portafolio</span></div><span class="mail">Anju · Bogotá</span><div class="folio">03</div></aside>
+  <div class="foot"><span>Bogotá, Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 04 Servicios -->
+<section class="sheet s-serv" id="servicios" style="--acc:var(--mint)">
+  <div class="body">
+    <div class="top">
+      <h2 class="lg">Qué<br>hago</h2>
+      <p class="lead">Dos formas de construir tu marca: una base sólida y una presencia constante.</p>
+    </div>
+    <div class="bar two" aria-hidden="true"><span>01 · Base</span><span>02 · Constancia</span></div>
+    <div class="cols2 serv">
+      <article><div class="circle a">Uno</div><h3>Identidad</h3><p>Logo, paleta, tipografía y un manual corto para que tu marca se vea igual en todas partes.</p><span class="pill a">Por proyecto</span></article>
+      <article><div class="circle a">Dos</div><h3>Contenido para redes</h3><p>Posts, carruseles, historias y reels cortos con un sistema visual propio y constante.</p><span class="pill a">Mensual o por lote</span></article>
+    </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Portafolio</span></div><span class="mail">Anju · Bogotá</span><div class="folio">04</div></aside>
+  <div class="foot"><span>Bogotá, Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 05 Servicios 2 -->
+<section class="sheet s-serv" style="--acc:var(--mint)">
+  <div class="body">
+    <div class="top">
+      <h2 class="lg">Qué<br>hago</h2>
+      <p class="lead">Y dos más, para los momentos clave y para que publiques por tu cuenta.</p>
+    </div>
+    <div class="bar two" aria-hidden="true"><span>03 · Momentos</span><span>04 · Autonomía</span></div>
+    <div class="cols2 serv">
+      <article><div class="circle a">Tres</div><h3>Campañas</h3><p>Concepto y piezas para un lanzamiento o una temporada, de la idea a la publicación.</p><span class="pill a">Por campaña</span></article>
+      <article><div class="circle a">Cuatro</div><h3>Kit de plantillas</h3><p>Plantillas editables para que publiques tú sin perder el estilo.</p><span class="pill a">Pago único</span></article>
+    </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Portafolio</span></div><span class="mail">Anju · Bogotá</span><div class="folio">05</div></aside>
+  <div class="foot"><span>Bogotá, Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 05 Caso Destinos: bloque de color -->
+<section class="sheet block white s-case" id="destinos" style="--acc:var(--mint)">
+  <div class="body">
+    <div class="hd">
+      <h2 class="lg">Destinos<br>Tour</h2>
+      <p class="kicker" style="text-align:right">Caso 01<br>Rediseño de marca</p>
+    </div>
+    <div>
+      <div class="sub"><span>Agencia de viajes</span><span>Identidad completa</span></div>
+      <p class="lead">Una agencia con un logo ilustrado de avión, palmera y sol. El reto: llevarla a un terreno de confort y elegancia, una marca en la que confiar al planear un viaje.</p>
+      <ul>
+        <li>Logo e isologo nuevos</li>
+        <li>Manual de marca de 30 páginas</li>
+        <li>Sistema de piezas para redes</li>
+        <li>Diseño, texto y efectos de cada pieza</li>
+      </ul>
+    </div>
+    <div class="ba">
+      <figure><div class="box"><img src="img/logo-antes.png" alt="Logo anterior: avión, palmera y sol en azul y naranja" width="200" height="200"></div><figcaption>Antes</figcaption></figure>
+      <figure><div class="box"><img src="img/logo-nuevo.png" alt="Nuevo imagotipo de Destinos Tour Colombia en azul marino" width="900" height="358"></div><figcaption>Después</figcaption></figure>
+    </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Caso 01</span></div><span class="mail">Destinos Tour</span><div class="folio">06</div></aside>
+  <div class="foot"><span>Cliente: Destinos Tour Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 06 Decisiones -->
+<section class="sheet s-dec" style="--acc:var(--violet)">
+  <div class="body">
+    <div class="cols4">
+      <article><div class="circle">Uno</div><h3>Un solo color</h3><p>Azul marino profundo para transmitir seriedad, confianza y estabilidad.</p></article>
+      <article><div class="circle a" style="color:var(--bone)">Dos</div><h3>Un símbolo con historia</h3><p>El horizonte del viaje, la columna de la agencia y la canoa que ayuda a navegar.</p></article>
+      <article><div class="circle">Tres</div><h3>Paleta cálida</h3><p>Azul, crema y dorado suave, con Montserrat para títulos y Bodoni para contraste.</p></article>
+      <article><div class="circle a" style="color:var(--bone)">Cuatro</div><h3>Calidez orgánica</h3><p>Fotos con luz natural, tonos tierra y paisajes amplios, sin montajes.</p></article>
+    </div>
+    <div class="bottom">
+      <div class="pal" role="list" aria-label="Paleta de Destinos Tour">
+        <div role="listitem" style="background:#000067;color:#F5F5F0">Coal Blue<br>#000067</div>
+        <div role="listitem" style="background:#F5F5F0;border:1px solid #111">Old Cream<br>#F5F5F0</div>
+        <div role="listitem" style="background:#EFD2A6">Gold Cream<br>#EFD2A6</div>
+        <div role="listitem" style="background:#27293F;color:#F5F5F0">Auxiliar<br>#27293F</div>
+      </div>
+      <h2 class="lg">Cuatro<br>decisiones</h2>
+    </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Caso 01</span></div><span class="mail">Destinos Tour</span><div class="folio">07</div></aside>
+  <div class="foot"><span>Cliente: Destinos Tour Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 07 Piezas -->
+<section class="sheet s-pieces" style="--acc:var(--coral)">
+  <div class="body">
+    <div class="top">
+      <h2 class="lg">Sistema<br>de piezas</h2>
+      <div class="pills"><span class="pill f">Redes</span><span class="pill a">Viaja a</span><span class="pill a">Vive</span></div>
+    </div>
+    <div class="gal g3">
+      <img src="img/viaja-a-europa.jpg" alt="Pieza Viaja a Europa con la Torre de Pisa" width="900" height="1125" loading="lazy">
+      <img src="img/viaja-a-colombia.jpg" alt="Pieza Viaja a Colombia con palmas de cera entre la niebla" width="900" height="1125" loading="lazy">
+      <img src="img/viaja-a-asia.jpg" alt="Pieza Viaja a Asia con el monte Fuji al atardecer" width="900" height="1125" loading="lazy">
+    </div>
+    <div class="caprow"><b>Serie Viaja a</b><span class="small">Titular sólido y delineado que se mezcla con el paisaje, llamada a la acción y lo que incluye el viaje.</span></div>
+    <div class="gal g4">
+      <img src="img/vive-libre.jpg" alt="Pieza Vive libre: mujer sentada sobre un auto en una carretera" width="900" height="1125" loading="lazy">
+      <img src="img/vive-explorando.jpg" alt="Pieza Vive explorando: camioneta frente a una montaña nevada" width="900" height="1125" loading="lazy">
+      <img src="img/vive-conociendo.jpg" alt="Pieza Vive conociendo: Bogotá al atardecer con la Torre Colpatria" width="900" height="1125" loading="lazy">
+      <img src="img/vive-viajando.jpg" alt="Pieza Vive viajando: pueblo sobre un acantilado junto al mar" width="900" height="1125" loading="lazy">
+    </div>
+    <div class="caprow" style="margin-bottom:0"><b>Serie Vive</b><span class="small">Una palabra grande y un gerundio que cambia: con cualquier foto, la marca se reconoce. Fotos de stock; diseño, texto y efectos míos.</span></div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Caso 01</span></div><span class="mail">Destinos Tour</span><div class="folio">08</div></aside>
+  <div class="foot"><span>Cliente: Destinos Tour Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 08 Manual -->
+<section class="sheet dark s-manual" style="--acc:var(--mint)">
+  <div class="body">
+    <div class="top">
+      <h2 class="lg">Manual<br><span style="color:var(--mint)">de marca</span></h2>
+      <p class="small">Diez de sus 30 páginas: logo, deconstrucción, tipografía, trama, estilo fotográfico y aplicaciones.</p>
+    </div>
+    <div class="scroller" id="manual" tabindex="0" aria-label="Páginas del manual de marca">
+      <figure><img src="img/manual-06.jpg" alt="Imagotipo, versión principal" width="1500" height="844" loading="lazy"><figcaption>Imagotipo</figcaption></figure>
+      <figure><img src="img/manual-09.jpg" alt="Deconstrucción del logo" width="1500" height="844" loading="lazy"><figcaption>Deconstrucción</figcaption></figure>
+      <figure><img src="img/manual-16.jpg" alt="Tipografía" width="1500" height="844" loading="lazy"><figcaption>Tipografía</figcaption></figure>
+      <figure><img src="img/manual-17.jpg" alt="Trama de identidad" width="1500" height="844" loading="lazy"><figcaption>Trama</figcaption></figure>
+      <figure><img src="img/manual-19.jpg" alt="Estilo fotográfico" width="1500" height="844" loading="lazy"><figcaption>Estilo fotográfico</figcaption></figure>
+      <figure><img src="img/manual-26.jpg" alt="Aplicación en redes sociales" width="1500" height="844" loading="lazy"><figcaption>Redes sociales</figcaption></figure>
+      <figure><img src="img/manual-27.jpg" alt="Aplicación en anuncios" width="1500" height="844" loading="lazy"><figcaption>Anuncios</figcaption></figure>
+      <figure><img src="img/manual-28.jpg" alt="Aplicación en flyers" width="1500" height="844" loading="lazy"><figcaption>Flyers</figcaption></figure>
+      <figure><img src="img/manual-29.jpg" alt="Mockups de papelería" width="1500" height="844" loading="lazy"><figcaption>Papelería</figcaption></figure>
+      <figure><img src="img/manual-30.jpg" alt="Mockups de taza y tote" width="1500" height="844" loading="lazy"><figcaption>Merch</figcaption></figure>
+    </div>
+    <div class="nav2"><button type="button" id="prev" aria-controls="manual">Anterior</button><button type="button" id="next" aria-controls="manual">Siguiente</button></div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Caso 01</span></div><span class="mail">Destinos Tour</span><div class="folio">09</div></aside>
+  <div class="foot"><span>Cliente: Destinos Tour Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 09 Caso Intercom -->
+<section class="sheet dark s-ic" id="intercom" style="--acc:var(--violet)">
+  <div class="body">
+    <div class="hd">
+      <h2 class="lg">Intercom<br><span style="color:#9C82F0">Soluciones</span></h2>
+      <p class="kicker" style="text-align:right">Caso 02<br>Contenido para redes</p>
+    </div>
+    <div>
+      <div class="sub"><span>Tecnología B2B</span><span>Aplicación de marca</span></div>
+      <p class="lead">Empresa de software a la medida, infraestructura cloud y comunicación certificada, con su suite ControlNext. La identidad ya existía: mi trabajo fue llevarla a piezas para redes que se sientan de una misma familia, aunque cada producto tenga su color.</p>
+      <ul>
+        <li>Carruseles educativos para ControlNext, Next Jurídico y Next WhatsApp</li>
+        <li>Historias verticales paso a paso</li>
+        <li>Piezas institucionales y fechas especiales</li>
+        <li>Composición, jerarquía y efectos de cada pieza</li>
+      </ul>
+      <div class="pills"><span class="pill" style="border-color:#666">Identidad: del cliente</span><span class="pill a" style="color:var(--bone)">Piezas: Anju</span></div>
+    </div>
+    <div class="grid4 g2">
+      <img src="img/ic-interconexion.jpg" alt="Póster tipográfico Interconexión en negro con letras gigantes" width="900" height="1125" loading="lazy">
+      <img src="img/ic-nextlevel.jpg" alt="Póster tipográfico Control Next Level en violeta" width="900" height="1125" loading="lazy">
+    </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Caso 02</span></div><span class="mail">Intercom</span><div class="folio">10</div></aside>
+  <div class="foot"><span>Cliente: Intercom Soluciones</span><span>Diseño de piezas: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 10 Intercom piezas -->
+<section class="sheet dark s-ic s-ic2" style="--acc:var(--violet)">
+  <div class="body">
+    <div class="hd">
+      <h2 class="lg">Más<br><span style="color:#9C82F0">piezas</span></h2>
+      <p class="kicker" style="text-align:right">Caso 02<br>Institucional y fechas</p>
+    </div>
+    <p class="lead" style="max-width:60ch">Mensajes de confianza, de visión y de fechas especiales, siempre con el sistema de la marca.</p>
+    <div class="grid4 g4">
+      <img src="img/ic-confiar.jpg" alt="Pieza Tecnología en la que puedes confiar con eslabones 3D" width="900" height="1125" loading="lazy">
+      <img src="img/ic-septiembre.jpg" alt="Pieza Septiembre Amarillo con un lazo amarillo" width="900" height="1125" loading="lazy">
+      <img src="img/ic-futuro.jpg" alt="Pieza ControlNext: El futuro de tu empresa no se construye solo" width="900" height="1125" loading="lazy">
+      <img src="img/ic-numeros.jpg" alt="Pieza Intercom: Los números no mienten cuando se trata de resultados reales" width="900" height="1125" loading="lazy">
+    </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Caso 02</span></div><span class="mail">Intercom</span><div class="folio">11</div></aside>
+  <div class="foot"><span>Cliente: Intercom Soluciones</span><span>Diseño de piezas: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 10 Carruseles -->
+<section class="sheet s-car" style="--acc:var(--violet)">
+  <div class="body">
+    <div class="top">
+      <h2 class="lg" style="font-size:clamp(44px,6.4vw,92px)">Un carrusel,<br>tres productos</h2>
+      <p class="lead">La misma estructura para cada línea de ControlNext. Cambia el color, se mantiene el ritmo: así el cliente reconoce la marca antes de leer el nombre.</p>
+    </div>
+    <div class="cols4 steps4">
+      <article><div class="circle">Uno</div><h3>Gancho</h3><p>Un número grande y una promesa corta.</p></article>
+      <article><div class="circle a" style="color:var(--bone)">Dos</div><h3>El problema</h3><p>Errores concretos, explicados en una línea.</p></article>
+      <article><div class="circle">Tres</div><h3>La clave</h3><p>La idea que resuelve, sin tecnicismos.</p></article>
+      <article><div class="circle a" style="color:var(--bone)">Cuatro</div><h3>Cierre</h3><p>Producto y botón para hablar con un agente.</p></article>
+    </div>
+    <div class="prod">
+      <div><h3>Next<br>Jurídico</h3><p>Morado. Control de litigios: etapas, documentos y alertas.</p></div>
+      <div class="row r4">
+        <img src="img/nj-1.jpg" alt="Next Jurídico, portada: 3 errores que hacen perder el control de un proceso judicial" width="900" height="1125" loading="lazy">
+        <img src="img/nj-2.jpg" alt="Next Jurídico: errores 1 y 2" width="900" height="1125" loading="lazy">
+        <img src="img/nj-3.jpg" alt="Next Jurídico: error 3 y la clave, trazabilidad" width="900" height="1125" loading="lazy">
+        <img src="img/nj-4.jpg" alt="Next Jurídico: cierre con logo y botón de contacto" width="900" height="1125" loading="lazy">
+      </div>
+    </div>
+    <div class="prod">
+      <div><h3>Next<br>WhatsApp</h3><p>Verde. Conversaciones desde la API oficial.</p></div>
+      <div class="row r4">
+        <img src="img/nw-1.jpg" alt="Next WhatsApp, portada: 3 errores que cometen las empresas al gestionar WhatsApp" width="900" height="1125" loading="lazy">
+        <img src="img/nw-2.jpg" alt="Next WhatsApp: errores 1 y 2" width="900" height="1125" loading="lazy">
+        <img src="img/nw-3.jpg" alt="Next WhatsApp: error 3 y la clave, centralizar y automatizar" width="900" height="1125" loading="lazy">
+        <img src="img/nw-4.jpg" alt="Next WhatsApp: cierre con logo y botón de contacto" width="900" height="1125" loading="lazy">
+      </div>
+    </div>
+    <div class="prod">
+      <div><h3>Control<br>Next</h3><p>Gris y cian. Historias verticales: así funciona en 4 pasos.</p></div>
+      <div class="row r3">
+        <img src="img/cn-pasos-1.jpg" alt="Historia: Así funciona ControlNext en 4 pasos" width="900" height="1600" loading="lazy">
+        <img src="img/cn-pasos-2.jpg" alt="Historia: Es así de sencillo, los 4 pasos" width="900" height="1600" loading="lazy">
+        <img src="img/cn-pasos-3.jpg" alt="Historia: Gestiona tu equipo sin esfuerzo" width="900" height="1600" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Caso 02</span></div><span class="mail">Intercom</span><div class="folio">12</div></aside>
+  <div class="foot"><span>Cliente: Intercom Soluciones</span><span>Diseño de piezas: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 11 Trabajo propio -->
+<section class="sheet s-own" id="propio" style="--acc:var(--violet)">
+  <div class="body">
+    <div class="txt">
+      <h2>Trabajo<br>propio</h2>
+      <p class="lead">Portadas y pósters donde pruebo sin cliente: color llevado al extremo, semitono, ciudad y mi firma como sello.</p>
+      <div class="pills"><span class="pill f">#portadas</span><span class="pill a" style="color:var(--bone)">#semitono</span><span class="pill">#bogotá</span></div>
+    </div>
+    <figure><img src="img/propio-icarus.jpg" alt="Portada Icarus: torre en semitono azul y violeta con la firma de Anju" width="1000" height="1000" loading="lazy"><figcaption>Icarus<span>Semitono en azul y violeta</span></figcaption></figure>
+    <figure><img src="img/propio-ambrosia.jpg" alt="Portada Ambrosía: Bogotá de noche en rojo oscuro con la firma de Anju" width="1000" height="1000" loading="lazy"><figcaption>Ambrosía<span>Bogotá de noche, en rojo</span></figcaption></figure>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Propio</span></div><span class="mail">Anju · Bogotá</span><div class="folio">13</div></aside>
+  <div class="foot"><span>Bogotá, Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 12 Trabajo propio 2 -->
+<section class="sheet s-own" style="--acc:var(--violet)">
+  <div class="body">
+    <div class="txt">
+      <h2>Trabajo<br>propio</h2>
+      <p class="lead">Un cielo de atardecer y un póster editorial en escala de grises: la firma aparece como sello en cada pieza.</p>
+      <div class="pills"><span class="pill">#editorial</span><span class="pill f">#firma</span></div>
+    </div>
+    <figure><img src="img/propio-vice.jpg" alt="Portada Vice: poste de luz y cables contra un cielo violeta" width="1000" height="1000" loading="lazy"><figcaption>Vice<span>Cielo de atardecer y cables</span></figcaption></figure>
+    <figure><img src="img/propio-being.jpg" alt="Póster Being en escala de grises con marco de selección y texto editorial" width="1000" height="1250" loading="lazy"><figcaption>Being<span>Póster editorial en escala de grises</span></figcaption></figure>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Propio</span></div><span class="mail">Anju · Bogotá</span><div class="folio">14</div></aside>
+  <div class="foot"><span>Bogotá, Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 12 Proceso -->
+<section class="sheet s-proc" id="proceso" style="--acc:var(--coral)">
+  <div class="body">
+    <div class="cols4">
+      <article><div class="circle">Uno</div><h3>Diagnóstico</h3><p>Entiendo tu negocio, tu cliente y qué se ve hoy igual a todos.</p></article>
+      <article><div class="circle a">Dos</div><h3>Propuesta</h3><p>Te muestro la dirección visual y el alcance antes de producir nada.</p></article>
+      <article><div class="circle">Tres</div><h3>Producción</h3><p>Diseño las piezas y ajustamos con tu opinión en el camino.</p></article>
+      <article><div class="circle a">Cuatro</div><h3>Entrega</h3><p>Archivos listos y una guía corta para que mantengas el estilo.</p></article>
+    </div>
+    <div class="bottom">
+      <p class="small">Sin agencia de por medio: hablas siempre con quien diseña.</p>
+      <h2 class="lg">Cómo<br>trabajo</h2>
+    </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Proceso</span></div><span class="mail">Anju · Bogotá</span><div class="folio">15</div></aside>
+  <div class="foot"><span>Bogotá, Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+<!-- 13 Contacto -->
+<section class="sheet s-contact" id="contacto" style="--acc:var(--coral)">
+  <div class="body">
+    <div class="ph"><img class="fill" src="img/propio-ambrosia.jpg" alt="Portada Ambrosía: Bogotá de noche en rojo con la firma de Anju" width="1000" height="1000" loading="lazy"></div>
+    <div class="txt">
+      <h2 class="xl">Escríbeme</h2>
+      <p class="lead">¿Tu marca se ve como todas? Cuéntame de tu negocio y te digo por dónde empezar.</p>
+      <div class="cdata">
+        <div class="wide"><span>Correo</span><p><a href="mailto:orjuelapintojuandiego@gmail.com">orjuelapintojuandiego@gmail.com</a></p></div>
+        <div><span>Celular</span><p><a href="tel:+573243429467">+57 324 342 9467</a></p></div>
+        <div><span>Ciudad</span><p>Bogotá, Colombia</p></div>
+      </div>
+      <div class="pills"><span class="pill f">Identidad</span><span class="pill a">Redes</span><span class="pill">Campañas</span><span class="pill f">Plantillas</span><span class="pill">#nadagenérico</span></div>
+    </div>
+  </div>
+  <aside class="rail" aria-hidden="true"><div class="tab"><span>Contacto</span></div><span class="mail">Anju · Bogotá</span><div class="folio">Fin</div></aside>
+  <div class="foot"><span>Bogotá, Colombia</span><span>Diseño: <b>Anju</b></span><span>—2026</span></div>
+</section>
+
+</main>
+<script>
+(function(){
+  var sc=document.getElementById('manual'); if(!sc) return;
+  function step(d){var f=sc.querySelector('figure');sc.scrollBy({left:d*(f?f.getBoundingClientRect().width+12:sc.clientWidth),behavior:'smooth'})}
+  document.getElementById('prev').addEventListener('click',function(){step(-1)});
+  document.getElementById('next').addEventListener('click',function(){step(1)});
+  sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+})();
+</script>
+</body>
+</html>
