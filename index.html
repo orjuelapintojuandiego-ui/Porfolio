@@ -256,6 +256,9 @@ p{margin:0}
   .cols2{grid-template-columns:minmax(0,1fr)}
   .s-ic .grid4.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .s-own .body{grid-template-columns:minmax(0,1fr)}
+  .s-ic:not(.s-ic2) .body{grid-template-columns:minmax(0,1fr)}
+  .s-ic .hd{grid-column:1}
+  .s-ic .hd .kicker{text-align:left!important}
 }
 @media (max-width:600px){.s-own .body{grid-template-columns:minmax(0,1fr)}}
 
